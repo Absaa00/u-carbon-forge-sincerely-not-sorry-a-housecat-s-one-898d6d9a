@@ -12,6 +12,10 @@ import os
 SENTENCE = "Sorry I knocked your coffee onto the keyboard \u2014 it looked thirsty, and honestly it has never typed faster."
 
 def main():
+    if not 1 <= len(SENTENCE) <= 200:
+        raise ValueError("entry must be 1-200 characters")
+    if SENTENCE.count(".") != 1 or not SENTENCE.endswith("."):
+        raise ValueError("entry must be exactly one sentence")
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
